@@ -55,6 +55,7 @@
 
   <a class="botao" href="https://www.instagram.com/_cantorlukinha/" target="_blank" rel="noopener">📸 Siga no Instagram</a>
   <a class="botao" href="https://www.youtube.com/@cantorlukinha" target="_blank" rel="noopener">▶️ Canal no YouTube</a>
+  <a class="botao" href="https://open.spotify.com/artist/3lSUs4EdkhsZTGL7oKWYIO" target="_blank" rel="noopener">🎧 Perfil no Spotify</a>
   <a class="botao" href="https://wa.me/558599488358?text=Ol%C3%A1%2C%20quero%20contratar%20um%20show%20do%20Lukinha" target="_blank" rel="noopener">💬 Contratar show pelo WhatsApp</a>
 
   <h2>Última Vibe do ano</h2>
@@ -94,8 +95,8 @@
   <iframe class="video" src="https://www.youtube.com/embed/k0zNxDo-Xi4" allow="encrypted-media; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin" loading="lazy" title="Show do Lukinha no YouTube"></iframe>
 
   <h2>Ouça</h2>
-  <div id="brisa"><iframe src="https://open.spotify.com/embed/track/31RTA6StZTmwt4tbkB7kIP" allow="autoplay; encrypted-media" title="Brisa Aí no Spotify"></iframe></div>
-  <iframe src="https://open.spotify.com/embed/track/1uH30safZEx77GTjPVRYXn" allow="encrypted-media" loading="lazy" title="Música 2 no Spotify"></iframe>
+  <div id="destaque"><iframe src="https://open.spotify.com/embed/track/1uH30safZEx77GTjPVRYXn" allow="autoplay; encrypted-media" title="Pagode pra namorar no Spotify"></iframe></div>
+  <iframe src="https://open.spotify.com/embed/track/31RTA6StZTmwt4tbkB7kIP" allow="encrypted-media" loading="lazy" title="Brisa Aí no Spotify"></iframe>
 
   <footer>© Lukinha</footer>
 </main>
@@ -122,7 +123,7 @@
   trilho.addEventListener('scroll', mostrar, { passive: true });
   mostrar();
 
-  // "Brisa Aí" começa no primeiro toque na página (o navegador não deixa tocar sozinha).
+  // "Pagode pra namorar" começa no primeiro toque na página (o navegador não deixa tocar sozinha).
   let player = null;
   let jaTocou = false;
   let controleSpotify = null;
@@ -133,10 +134,10 @@
     player.play();
   };
   window.onSpotifyIframeApiReady = (api) => {
-    const caixa = document.getElementById('brisa');
+    const caixa = document.getElementById('destaque');
     const alvo = document.createElement('div');
     caixa.replaceChildren(alvo);
-    api.createController(alvo, { uri: 'spotify:track:31RTA6StZTmwt4tbkB7kIP', width: '100%', height: 152 }, (controle) => {
+    api.createController(alvo, { uri: 'spotify:track:1uH30safZEx77GTjPVRYXn', width: '100%', height: 152 }, (controle) => {
       controleSpotify = controle;
       controle.addListener('ready', () => { if (!jaTocou) player = controle; });
       controle.addListener('playback_update', (e) => {
