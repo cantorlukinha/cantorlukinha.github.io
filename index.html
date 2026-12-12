@@ -32,8 +32,16 @@
   li.passou { opacity:.45; }
   li.passou .local { text-decoration:line-through; }
   iframe { width:100%; height:152px; border:0; border-radius:14px; margin-bottom:12px; }
-  .cartaz { display:block; width:100%; border-radius:12px; margin-bottom:14px; }
   iframe.video { height:auto; aspect-ratio:16/9; }
+  .carrossel { position:relative; margin-bottom:14px; }
+  .trilho { display:flex; overflow-x:auto; scroll-snap-type:x mandatory; border-radius:12px; scrollbar-width:none; }
+  .trilho::-webkit-scrollbar { display:none; }
+  .trilho img { flex:0 0 100%; width:100%; height:auto; scroll-snap-align:start; scroll-snap-stop:always; }
+  .seta { position:absolute; top:calc(50% - 30px); width:36px; height:36px; border:0; border-radius:50%; background:#fffc; color:var(--escuro); font-size:1.6rem; line-height:1; cursor:pointer; }
+  .ant { left:8px; } .prox { right:8px; } .seta[hidden] { display:none; }
+  .pontos { display:flex; justify-content:center; gap:6px; margin-top:10px; }
+  .pontos span { width:8px; height:8px; border-radius:50%; background:#ffffff55; }
+  .pontos span.ativo { background:var(--creme); }
   footer { margin-top:28px; font-size:.8rem; opacity:.7; }
 </style>
 </head>
@@ -49,7 +57,19 @@
 
   <h2>Última Vibe do ano</h2>
   <section class="vibe">
-    <img class="cartaz" src="img/vibe.png" alt="Cartaz: Última vibe do ano, 20 de dezembro">
+    <div class="carrossel">
+      <div class="trilho" tabindex="0" aria-label="Imagens do evento">
+        <img src="img/evento1.jpg" alt="Última vibe do ano! 20 de dezembro" width="1024" height="1280">
+        <img src="img/evento2.jpg" alt="Domingo, 20 de dezembro, no Moto Libre" width="1024" height="1280" loading="lazy">
+        <img src="img/evento3.jpg" alt="Portões abrem às 16h" width="1024" height="1280" loading="lazy">
+        <img src="img/evento4.jpg" alt="Ingressos: R$ 30 homens, R$ 20 mulheres, na entrada" width="1024" height="1280" loading="lazy">
+        <img src="img/evento5.jpg" alt="O que levar: disposição pra dançar, energia, família e amigos" width="1024" height="1280" loading="lazy">
+        <img src="img/evento6.jpg" alt="A última do ano merece ser daquelas! 20/12, Moto Libre, a partir das 16h" width="1024" height="1280" loading="lazy">
+      </div>
+      <button type="button" class="seta ant" aria-label="Imagem anterior">‹</button>
+      <button type="button" class="seta prox" aria-label="Próxima imagem">›</button>
+      <div class="pontos" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span></div>
+    </div>
     <strong>20/12</strong>
     <p><b>Domingo</b> • portões abrem às 16h</p>
     <p>📍 Motolibre Bar</p>
@@ -80,6 +100,24 @@
   // Shows de dias que já passaram ficam riscados.
   const hoje = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Fortaleza' }).format(new Date());
   document.querySelectorAll('li[data-data]').forEach((li) => li.classList.toggle('passou', li.dataset.data < hoje));
+
+  // Passador de imagens do evento: arraste no celular ou use as setas.
+  const trilho = document.querySelector('.trilho');
+  const pontos = document.querySelectorAll('.pontos span');
+  const ant = document.querySelector('.ant');
+  const prox = document.querySelector('.prox');
+  const atual = () => Math.round(trilho.scrollLeft / trilho.clientWidth);
+  const mostrar = () => {
+    const i = atual();
+    pontos.forEach((p, k) => p.classList.toggle('ativo', k === i));
+    ant.hidden = i === 0;
+    prox.hidden = i === pontos.length - 1;
+  };
+  const ir = (passo) => trilho.scrollTo({ left: (atual() + passo) * trilho.clientWidth, behavior: 'smooth' });
+  ant.addEventListener('click', () => ir(-1));
+  prox.addEventListener('click', () => ir(1));
+  trilho.addEventListener('scroll', mostrar, { passive: true });
+  mostrar();
 </script>
 </body>
 </html>
