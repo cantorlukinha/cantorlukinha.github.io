@@ -91,7 +91,7 @@
   <iframe class="video" src="https://www.youtube.com/embed/k0zNxDo-Xi4" allow="encrypted-media; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin" loading="lazy" title="Show do Lukinha no YouTube"></iframe>
 
   <h2>Ouça</h2>
-  <iframe src="https://open.spotify.com/embed/track/31RTA6StZTmwt4tbkB7kIP" allow="encrypted-media" loading="lazy" title="Música 1 no Spotify"></iframe>
+  <div id="brisa"><iframe src="https://open.spotify.com/embed/track/31RTA6StZTmwt4tbkB7kIP" allow="autoplay; encrypted-media" title="Brisa Aí no Spotify"></iframe></div>
   <iframe src="https://open.spotify.com/embed/track/1uH30safZEx77GTjPVRYXn" allow="encrypted-media" loading="lazy" title="Música 2 no Spotify"></iframe>
 
   <footer>© Lukinha</footer>
@@ -118,6 +118,31 @@
   prox.addEventListener('click', () => ir(1));
   trilho.addEventListener('scroll', mostrar, { passive: true });
   mostrar();
+
+  // "Brisa Aí" começa no primeiro toque na página (o navegador não deixa tocar sozinha).
+  let player = null;
+  let jaTocou = false;
+  const aoTocar = (e) => {
+    if (!player || e.target.closest('a')) return; // quem toca num link está saindo da página
+    jaTocou = true;
+    document.removeEventListener('click', aoTocar);
+    player.play();
+  };
+  window.onSpotifyIframeApiReady = (api) => {
+    const caixa = document.getElementById('brisa');
+    const alvo = document.createElement('div');
+    caixa.replaceChildren(alvo);
+    api.createController(alvo, { uri: 'spotify:track:31RTA6StZTmwt4tbkB7kIP', width: '100%', height: 152 }, (controle) => {
+      controle.addListener('ready', () => { if (!jaTocou) player = controle; });
+      controle.addListener('playback_update', (e) => {
+        if (e.data.isPaused) return;
+        jaTocou = true;
+        document.removeEventListener('click', aoTocar);
+      });
+    });
+  };
+  document.addEventListener('click', aoTocar);
 </script>
+<script src="https://open.spotify.com/embed/iframe-api/v1" async></script>
 </body>
 </html>
